@@ -1,55 +1,55 @@
-# Basic SQL – Database Query & Data Analysis
+# Basic SQL – Query Database & Analisis Data
 
-A practical SQL learning repository covering fundamental to intermediate SQL concepts through a relational database case study. This project focuses on database creation, data manipulation, data retrieval, table relationships, joins, aggregations, conditional logic, and basic data analysis.
+Repositori pembelajaran SQL yang membahas konsep dasar hingga menengah melalui studi kasus database relasional. Materi mencakup pembuatan database, manipulasi data, pengambilan informasi, relasi antartabel, penggabungan data (*JOIN*), fungsi agregasi, logika kondisional, serta analisis data sederhana.
 
-## 📌 Project Overview
+## 📌 Gambaran Umum Proyek
 
-This repository documents my journey in learning and practicing SQL, using a simple **Bookstore Database Management System** as a practical case study.
+Repositori ini merupakan dokumentasi proses pembelajaran dan praktik SQL dengan menggunakan studi kasus sederhana berupa **Sistem Manajemen Database Toko Buku (Bookstore Database Management System)**.
 
-The project simulates a bookstore database consisting of books, publishers, and authors. Through this dataset, various SQL queries are implemented to retrieve information, analyze inventory, calculate sales, and generate commission reports.
+Proyek ini menyimulasikan database toko buku yang terdiri dari tiga entitas utama, yaitu buku, penerbit, dan pengarang. Melalui dataset tersebut, berbagai query SQL diterapkan untuk mengambil informasi, menganalisis persediaan buku, menghitung potensi penjualan, serta membuat laporan komisi penerbit dan pengarang.
 
-The primary objective is to develop a solid understanding of SQL fundamentals and build practical skills for database management and data analysis.
+Tujuan utama proyek ini adalah membangun pemahaman yang kuat mengenai dasar-dasar SQL sekaligus mengembangkan keterampilan praktis dalam pengelolaan database relasional dan analisis data.
 
-## 🎯 Learning Objectives
+## 🎯 Tujuan Pembelajaran
 
-By completing this project, you can practice:
+Melalui proyek ini, beberapa konsep dan kemampuan SQL yang dipelajari meliputi:
 
-- Creating databases and relational tables.
-- Defining Primary Keys and Foreign Keys.
-- Inserting and managing records.
-- Retrieving data using `SELECT`.
-- Filtering records using `WHERE`, `LIKE`, and comparison operators.
-- Sorting data using `ORDER BY`.
-- Combining tables using `INNER JOIN`.
-- Performing calculations using aggregate functions.
-- Grouping data using `GROUP BY`.
-- Applying conditional logic using `CASE WHEN`.
-- Updating existing records using `UPDATE`.
-- Analyzing bookstore inventory and sales performance.
+- Membuat database dan tabel relasional.
+- Menentukan `Primary Key` dan `Foreign Key`.
+- Menambahkan dan mengelola data menggunakan `INSERT`.
+- Mengambil data menggunakan `SELECT`.
+- Menyaring data menggunakan `WHERE`, `LIKE`, dan operator perbandingan.
+- Mengurutkan data menggunakan `ORDER BY`.
+- Menggabungkan beberapa tabel menggunakan `INNER JOIN`.
+- Melakukan perhitungan menggunakan fungsi agregasi.
+- Mengelompokkan data menggunakan `GROUP BY`.
+- Menerapkan logika kondisional menggunakan `CASE WHEN`.
+- Memperbarui data menggunakan `UPDATE`.
+- Melakukan analisis sederhana terhadap persediaan dan potensi penjualan buku.
 
-## 🛠️ Tools & Technologies
+## 🛠️ Tools & Teknologi
 
-| Tools | Purpose |
+| Tools | Kegunaan |
 |---|---|
-| MySQL | Relational database management |
-| MySQL Workbench | SQL query execution and database visualization |
-| SQL | Database creation, manipulation, and analysis |
+| MySQL | Sistem manajemen database relasional |
+| MySQL Workbench | Menjalankan query dan melihat struktur database |
+| SQL | Bahasa untuk membuat, mengelola, dan menganalisis data |
 
-**SQL Compatibility:** This project primarily uses MySQL 8.0 syntax. Most queries can also be adapted for PostgreSQL.
+**Kompatibilitas SQL:** Proyek ini menggunakan sintaks MySQL 8.0 sebagai acuan utama. Sebagian besar konsep dan query dapat diadaptasi untuk PostgreSQL dengan penyesuaian sintaks jika diperlukan.
 
 ---
 
-## 🗄️ Database Design
+## 🗄️ Desain Database
 
-The project uses a relational database named `belajar_query` with three main tables.
+Proyek ini menggunakan database bernama `belajar_query` yang terdiri dari tiga tabel utama.
 
-### Database Relationship
+### Relasi Antartabel
 
-- `TB_BUKU`: Stores book information.
-- `TB_PENERBIT`: Stores publisher information.
-- `TB_PENGARANG`: Stores author information.
+- `TB_BUKU`: Menyimpan informasi mengenai buku.
+- `TB_PENERBIT`: Menyimpan informasi mengenai penerbit.
+- `TB_PENGARANG`: Menyimpan informasi mengenai pengarang.
 
-Each book is associated with one publisher and one author.
+Setiap buku memiliki satu penerbit dan satu pengarang. Sementara itu, satu penerbit maupun pengarang dapat memiliki beberapa buku.
 
 ### Entity Relationship Diagram (ERD)
 
@@ -90,15 +90,15 @@ Each book is associated with one publisher and one author.
 +------------------+
 ```
 
-**Relationship:**
-- One publisher can publish multiple books (1:N).
-- One author can write multiple books (1:N).
+**Relasi Database:**
+- Satu penerbit dapat menerbitkan banyak buku (One-to-Many / 1:N).
+- Satu pengarang dapat menulis banyak buku (One-to-Many / 1:N).
 
 ---
 
-# 1. Database Creation
+# 1. Membuat Database (Database Creation)
 
-Create a database named `belajar_query`.
+Membuat database dengan nama `belajar_query` sebagai tempat penyimpanan seluruh tabel dan data yang digunakan dalam proyek ini.
 
 ```sql
 CREATE DATABASE IF NOT EXISTS belajar_query;
@@ -106,9 +106,11 @@ CREATE DATABASE IF NOT EXISTS belajar_query;
 USE belajar_query;
 ```
 
-# 2. Table Creation
+# 2. Membuat Tabel (Table Creation)
 
-### 2.1. Table: TB_PENERBIT
+### 2.1. Tabel TB_PENERBIT
+
+Tabel ini digunakan untuk menyimpan informasi penerbit, seperti ID penerbit, nama penerbit, alamat, dan nomor telepon.
 
 ```sql
 CREATE TABLE TB_PENERBIT (
@@ -119,7 +121,9 @@ CREATE TABLE TB_PENERBIT (
 );
 ```
 
-### 2.2. Table: TB_PENGARANG
+### 2.2. Tabel TB_PENGARANG
+
+Tabel ini digunakan untuk menyimpan informasi pengarang buku.
 
 ```sql
 CREATE TABLE TB_PENGARANG (
@@ -129,7 +133,9 @@ CREATE TABLE TB_PENGARANG (
 );
 ```
 
-### 2.3. Table: TB_BUKU
+### 2.3. Tabel TB_BUKU
+
+Tabel ini merupakan tabel utama yang menyimpan informasi buku, termasuk ISBN, judul, penerbit, pengarang, harga, dan jumlah stok.
 
 ```sql
 CREATE TABLE TB_BUKU (
@@ -149,11 +155,15 @@ CREATE TABLE TB_BUKU (
 );
 ```
 
-**Important:** `DECIMAL` is used for book prices to support accurate monetary calculations, while `INT` is used for inventory quantities.
+**Catatan:**
+- `DECIMAL(12,2)` digunakan untuk menyimpan nilai harga agar perhitungan nominal lebih akurat.
+- `INT` digunakan untuk menyimpan jumlah stok buku.
+- `PRIMARY KEY` berfungsi sebagai identitas unik setiap data.
+- `FOREIGN KEY` digunakan untuk menghubungkan tabel buku dengan tabel penerbit dan pengarang.
 
-# 3. Insert Sample Data
+# 3. Memasukkan Data (Insert Sample Data)
 
-### 3.1. Insert Data into TB_PENERBIT
+### 3.1. Memasukkan Data ke TB_PENERBIT
 
 ```sql
 INSERT INTO TB_PENERBIT
@@ -166,13 +176,13 @@ VALUES
 ('PNB05', 'YUDHISTIRA', NULL, '(021)8080880');
 ```
 
-Verify the data:
+Menampilkan seluruh data penerbit:
 
 ```sql
 SELECT * FROM TB_PENERBIT;
 ```
 
-### 3.2. Insert Data into TB_PENGARANG
+### 3.2. Memasukkan Data ke TB_PENGARANG
 
 ```sql
 INSERT INTO TB_PENGARANG
@@ -184,13 +194,13 @@ VALUES
 ('PNG04', 'TRI RISMA SETIA', 'PEREMPUAN');
 ```
 
-Verify the data:
+Menampilkan seluruh data pengarang:
 
 ```sql
 SELECT * FROM TB_PENGARANG;
 ```
 
-### 3.3. Insert Data into TB_BUKU
+### 3.3. Memasukkan Data ke TB_BUKU
 
 ```sql
 INSERT INTO TB_BUKU
@@ -209,7 +219,7 @@ VALUES
 ('BK010', '978-979-29-1011-1', 'MAHIR MENGGUNAKAN DATABASE ORACLE', 'PNB02', 'PNG04', 225000, 9);
 ```
 
-Verify the data:
+Menampilkan seluruh data buku:
 
 ```sql
 SELECT * FROM TB_BUKU;
@@ -217,15 +227,17 @@ SELECT * FROM TB_BUKU;
 
 ---
 
-# 4. SQL Query Practice & Case Studies
+# 4. Praktik Query SQL & Studi Kasus
 
-The following exercises demonstrate practical SQL queries using the bookstore database.
+Bagian ini berisi berbagai latihan query SQL menggunakan database toko buku yang telah dibuat sebelumnya.
 
-## Basic SQL Queries
+Setiap studi kasus dilengkapi dengan tujuan, query, dan konsep SQL yang digunakan.
 
-### 1. Filter Books by Publisher
+## A. Dasar-Dasar Query SQL (Basic SQL Queries)
 
-**Objective:** Display all books published by publisher `PNB05`.
+### 1. Menampilkan Buku Berdasarkan ID Penerbit
+
+**Tujuan:** Menampilkan seluruh data buku yang memiliki ID penerbit `PNB05`.
 
 ```sql
 SELECT *
@@ -233,11 +245,11 @@ FROM TB_BUKU
 WHERE ID_PENERBIT = 'PNB05';
 ```
 
-**Concept:** `SELECT`, `FROM`, `WHERE`.
+**Konsep yang digunakan:** `SELECT`, `FROM`, `WHERE`.
 
-### 2. Find the Three Most Expensive Books
+### 2. Menampilkan Tiga Buku dengan Harga Termahal
 
-**Objective:** Display the three books with the highest prices.
+**Tujuan:** Menampilkan tiga judul buku dengan harga tertinggi, diurutkan dari harga terbesar hingga terkecil.
 
 ```sql
 SELECT
@@ -248,13 +260,13 @@ ORDER BY HARGA_BUKU DESC
 LIMIT 3;
 ```
 
-**Concept:** `ORDER BY`, `DESC`, `LIMIT`.
+**Konsep yang digunakan:** `ORDER BY`, `DESC`, `LIMIT`.
 
-### 3. Retrieve Book and Publisher Information
+### 3. Menggabungkan Data Buku dan Penerbit
 
-**Objective:** Combine book and publisher information for publisher `PNB03`.
+**Tujuan:** Menampilkan informasi buku beserta informasi penerbit yang memiliki ID `PNB03`.
 
-Required fields:
+Kolom yang ditampilkan:
 - ID_BUKU
 - ISBN
 - JUDUL_BUKU
@@ -276,13 +288,13 @@ INNER JOIN TB_PENERBIT P
 WHERE P.ID_PENERBIT = 'PNB03';
 ```
 
-**Concept:** `INNER JOIN`, table aliases, `WHERE`.
+**Konsep yang digunakan:** `INNER JOIN`, Alias Tabel, `WHERE`.
 
-### 4. Update Author Information
+### 4. Memperbarui Data Pengarang (UPDATE)
 
-**Objective:** Change the names of two authors.
+**Tujuan:** Mengubah nama pengarang berdasarkan ID pengarang yang telah ditentukan.
 
-Update author `PNG03`:
+Mengubah nama pengarang `PNG03`:
 
 ```sql
 UPDATE TB_PENGARANG
@@ -290,7 +302,7 @@ SET NAMA_PENGARANG = 'PLNICONPLUS'
 WHERE ID_PENGARANG = 'PNG03';
 ```
 
-Update author `PNG04`:
+Mengubah nama pengarang `PNG04`:
 
 ```sql
 UPDATE TB_PENGARANG
@@ -298,17 +310,17 @@ SET NAMA_PENGARANG = 'JAYAJAYAJAYA'
 WHERE ID_PENGARANG = 'PNG04';
 ```
 
-Verify the changes:
+Memeriksa hasil perubahan:
 
 ```sql
 SELECT * FROM TB_PENGARANG;
 ```
 
-**Concept:** `UPDATE`, `SET`, `WHERE`.
+**Konsep yang digunakan:** `UPDATE`, `SET`, `WHERE`.
 
-### 5. Find Books Published Outside Jakarta
+### 5. Menampilkan Buku dengan Penerbit di Luar Jakarta
 
-**Objective:** Display book titles and publisher addresses for publishers located outside Jakarta.
+**Tujuan:** Menampilkan judul buku dan alamat penerbit yang lokasinya bukan di Jakarta.
 
 ```sql
 SELECT
@@ -320,11 +332,11 @@ INNER JOIN TB_PENERBIT P
 WHERE P.ALAMAT <> 'JAKARTA';
 ```
 
-**Concept:** `INNER JOIN`, comparison operators.
+**Konsep yang digunakan:** `INNER JOIN`, Operator Perbandingan.
 
-### 6. Sort Books by Inventory Quantity
+### 6. Mengurutkan Stok Buku dari Terbesar ke Terkecil
 
-**Objective:** Display book titles and stock quantities from highest to lowest.
+**Tujuan:** Menampilkan judul buku dan jumlah stok berdasarkan urutan stok terbanyak hingga paling sedikit.
 
 ```sql
 SELECT
@@ -334,13 +346,17 @@ FROM TB_BUKU
 ORDER BY STOK DESC;
 ```
 
-**Concept:** `ORDER BY`, `DESC`.
+**Konsep yang digunakan:** `ORDER BY`, `DESC`.
 
-## Intermediate SQL Queries
+## B. Query SQL Tingkat Menengah (Intermediate SQL Queries)
 
-### 7. Calculate Total Potential Sales for Books Containing "BASIS DATA"
+### 7. Menghitung Total Potensi Penjualan Buku dengan Judul "BASIS DATA"
 
-**Objective:** Calculate the total potential sales value of books whose titles contain the phrase `BASIS DATA`, assuming all available stock is sold.
+**Tujuan:** Menghitung total potensi nilai penjualan buku yang judulnya mengandung kata `BASIS DATA`, dengan asumsi seluruh stok buku berhasil terjual.
+
+Rumus perhitungan:
+
+`Total Penjualan = Harga Buku × Jumlah Stok`
 
 ```sql
 SELECT
@@ -349,15 +365,14 @@ FROM TB_BUKU
 WHERE JUDUL_BUKU LIKE '%BASIS DATA%';
 ```
 
-**Concept:** `SUM()`, `LIKE`, wildcard `%`, arithmetic operations.
+**Konsep yang digunakan:** `SUM()`, `LIKE`, Wildcard `%`, Operasi Aritmatika.
 
-### 8. Classify Book Inventory Status
+### 8. Mengelompokkan Kondisi Persediaan Buku
 
-**Objective:** Display book titles, author names, prices, stock quantities, and inventory status.
+**Tujuan:** Menampilkan judul buku, nama pengarang, harga, jumlah stok, dan status kondisi persediaan buku berdasarkan ketentuan berikut:
 
-Business rules:
-- Aman: Stock is greater than 5.
-- Warning: Stock is 5 or less.
+- Aman: Jumlah stok lebih dari 5.
+- Warning: Jumlah stok sama dengan atau kurang dari 5.
 
 ```sql
 SELECT
@@ -374,15 +389,16 @@ INNER JOIN TB_PENGARANG P
     ON B.ID_PENGARANG = P.ID_PENGARANG;
 ```
 
-**Concept:** `CASE WHEN`, `INNER JOIN`, conditional logic.
+**Konsep yang digunakan:** `CASE WHEN`, `INNER JOIN`, Logika Kondisional.
 
-### 9. Calculate Publisher Commission
+### 9. Menghitung Komisi Penerbit
 
-**Objective:** Calculate the total number of book titles, inventory quantity, and publisher commission.
+**Tujuan:** Menampilkan nama penerbit, jumlah judul buku, total stok, total potensi penjualan, dan komisi yang diperoleh masing-masing penerbit.
 
-Business rules:
-- Publisher commission is 25% of potential sales.
-- Potential sales = Book price × Available stock.
+Ketentuan perhitungan:
+- Komisi penerbit sebesar 25% dari total potensi penjualan.
+- Total potensi penjualan dihitung berdasarkan harga buku dikalikan jumlah stok.
+- Perhitungan dilakukan berdasarkan masing-masing penerbit.
 
 ```sql
 SELECT
@@ -399,15 +415,16 @@ GROUP BY
     P.NAMA_PENERBIT;
 ```
 
-**Concept:** `COUNT()`, `SUM()`, `GROUP BY`, aggregate calculations.
+**Konsep yang digunakan:** `COUNT()`, `SUM()`, `GROUP BY`, Fungsi Agregasi.
 
-### 10. Calculate Author Commission
+### 10. Menghitung Komisi Pengarang
 
-**Objective:** Calculate the total potential sales and commission earned by each author if all available book stock is sold.
+**Tujuan:** Menghitung total potensi penjualan dan komisi yang diperoleh masing-masing pengarang apabila seluruh stok buku berhasil terjual.
 
-Business rules:
-- Author commission is 5% of total potential sales.
-- Potential sales = Book price × Available stock.
+Ketentuan perhitungan:
+- Komisi pengarang sebesar 5% dari total potensi penjualan.
+- Total potensi penjualan dihitung berdasarkan harga buku dikalikan jumlah stok.
+- Perhitungan komisi dikelompokkan berdasarkan masing-masing pengarang.
 
 ```sql
 SELECT
@@ -422,15 +439,14 @@ GROUP BY
     P.NAMA_PENGARANG;
 ```
 
-**Concept:** `INNER JOIN`, `SUM()`, `GROUP BY`, aggregate calculations.
+**Konsep yang digunakan:** `INNER JOIN`, `SUM()`, `GROUP BY`, Fungsi Agregasi.
 
-### 11. Classify Books by Price Category
+### 11. Mengelompokkan Buku Berdasarkan Kategori Harga
 
-**Objective:** Display book titles, prices, and price categories.
+**Tujuan:** Menampilkan judul buku, harga, dan kategori harga berdasarkan ketentuan berikut:
 
-Business rules:
-- Murah: Book price is below Rp100,000.
-- Mahal: Book price is Rp100,000 or higher.
+- Murah: Harga buku di bawah Rp100.000.
+- Mahal: Harga buku sama dengan atau lebih dari Rp100.000.
 
 ```sql
 SELECT
@@ -443,62 +459,68 @@ SELECT
 FROM TB_BUKU;
 ```
 
-**Concept:** `CASE WHEN`, comparison operators.
+**Konsep yang digunakan:** `CASE WHEN`, Operator Perbandingan.
 
 ---
 
-# 5. SQL Concepts Covered
+# 5. Ringkasan Materi SQL yang Dipelajari
 
-| SQL Concept | Description |
+Berikut merupakan rangkuman perintah dan konsep SQL yang diterapkan dalam proyek ini.
+
+| Perintah / Konsep | Fungsi |
 |---|---|
-| CREATE DATABASE | Create a database |
-| CREATE TABLE | Create relational tables |
-| PRIMARY KEY | Define unique record identifiers |
-| FOREIGN KEY | Establish table relationships |
-| INSERT INTO | Insert records |
-| SELECT | Retrieve data |
-| WHERE | Filter records |
-| LIKE | Search for matching patterns |
-| ORDER BY | Sort query results |
-| LIMIT | Restrict the number of returned rows |
-| INNER JOIN | Combine related tables |
-| UPDATE | Modify existing records |
-| SUM() | Calculate numerical totals |
-| COUNT() | Count records |
-| GROUP BY | Group records for aggregation |
-| CASE WHEN | Apply conditional logic |
+| CREATE DATABASE | Membuat database baru |
+| CREATE TABLE | Membuat tabel |
+| PRIMARY KEY | Menentukan identitas unik setiap data |
+| FOREIGN KEY | Menghubungkan relasi antartabel |
+| INSERT INTO | Memasukkan data ke dalam tabel |
+| SELECT | Mengambil atau menampilkan data |
+| WHERE | Menyaring data berdasarkan kondisi |
+| LIKE | Mencari data berdasarkan pola tertentu |
+| ORDER BY | Mengurutkan data |
+| LIMIT | Membatasi jumlah data yang ditampilkan |
+| INNER JOIN | Menggabungkan data dari beberapa tabel |
+| UPDATE | Memperbarui data yang sudah ada |
+| SUM() | Menghitung total nilai |
+| COUNT() | Menghitung jumlah data |
+| GROUP BY | Mengelompokkan data berdasarkan kolom tertentu |
+| CASE WHEN | Membuat logika atau kondisi berdasarkan aturan tertentu |
 
-# 6. Key Takeaways
+---
 
-Through this project, I practiced working with relational databases and writing SQL queries for different data management and analytical scenarios.
+# 6. Kesimpulan Pembelajaran
 
-The exercises demonstrate how SQL can be used to:
+Melalui proyek ini, saya mempraktikkan penggunaan SQL untuk mengelola database relasional serta melakukan pengolahan dan analisis data sederhana berdasarkan studi kasus toko buku.
 
-- Retrieve and filter structured data.
-- Establish relationships between multiple tables.
-- Analyze book inventory and pricing.
-- Calculate potential sales revenue.
-- Generate publisher and author commission reports.
-- Classify inventory and pricing using business rules.
+Beberapa kemampuan yang dipraktikkan meliputi:
 
-These skills provide a foundation for more advanced SQL applications, particularly in Data Analytics, Data Operations, Product Operations, and Database Management.
+- Mengambil dan menyaring informasi dari database.
+- Memahami serta menerapkan relasi antartabel.
+- Menggabungkan data menggunakan `JOIN`.
+- Menganalisis harga dan persediaan buku.
+- Menghitung potensi pendapatan berdasarkan data stok.
+- Membuat perhitungan komisi penerbit dan pengarang.
+- Menerapkan logika bisnis menggunakan `CASE WHEN`.
+- Mengelompokkan dan menganalisis data menggunakan fungsi agregasi.
 
-## 📚 Learning Resources
+Materi dalam repository ini menjadi fondasi untuk mempelajari SQL lebih lanjut, khususnya dalam bidang **Data Analytics, Data Operations, Product Operations, dan Database Management**.
 
-For additional learning and SQL references:
+## 📚 Referensi Pembelajaran
+
+Beberapa referensi yang dapat digunakan untuk mempelajari SQL lebih lanjut:
 
 - [W3Schools – SQL Tutorial](https://www.w3schools.com/sql/)
-- [MySQL Official Documentation](https://dev.mysql.com/doc/)
-- [PostgreSQL Documentation](https://www.postgresql.org/docs/)
+- [Dokumentasi Resmi MySQL](https://dev.mysql.com/doc/)
+- [Dokumentasi PostgreSQL](https://www.postgresql.org/docs/)
 
 ---
 
-## 👨‍💻 Author
+## 👨‍💻 Tentang Penulis
 
 **Imammul Arif**
 
 Product Operations | Data Analyst | SQL Specialist
 
-This repository is part of my continuous learning journey in SQL, database management, and data analytics.
+Repository ini merupakan bagian dari perjalanan pembelajaran dan pengembangan keterampilan saya dalam bidang SQL, pengelolaan database, dan analisis data.
 
-**Learning by practicing. Improving through data.** 🚀
+**Belajar melalui praktik, berkembang melalui data.** 🚀
