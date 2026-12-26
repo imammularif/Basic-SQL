@@ -1,5 +1,14 @@
 # Basic SQL – Query Database & Analisis Data
 
+<p align="center">
+  <img src="https://github.com/imammularif/Basic-SQL/blob/main/image/sql-banner.png?raw=true" alt="Basic SQL - Query Database & Data Analysis" width="100%">
+</p>
+
+<p align="center">
+  <b>Learn • Query • Analyze</b><br>
+  SQL Database & Data Analysis
+</p>
+
 Repositori pembelajaran SQL yang membahas konsep dasar hingga menengah melalui studi kasus database relasional. Materi mencakup pembuatan database, manipulasi data, pengambilan informasi, relasi antartabel, penggabungan data (*JOIN*), fungsi agregasi, logika kondisional, serta analisis data sederhana.
 
 ## 📌 Gambaran Umum Proyek
