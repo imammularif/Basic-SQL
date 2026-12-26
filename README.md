@@ -1,7 +1,11 @@
 # Basic SQL – Query Database & Analisis Data
 
 <p align="center">
-  <img src="https://github.com/imammularif/Basic-SQL/blob/main/image/sql-banner.png?raw=true" alt="Basic SQL - Query Database & Data Analysis" width="100%">
+  <img
+    src="https://raw.githubusercontent.com/imammularif/Basic-SQL/main/img/banner.jpeg"
+    alt="Basic SQL - Query Database & Data Analysis"
+    width="100%"
+  >
 </p>
 
 <p align="center">
